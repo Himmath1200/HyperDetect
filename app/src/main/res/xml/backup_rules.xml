@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Scan artefacts are re-derivable from Firestore; never back up caches. -->
+    <exclude domain="sharedpref" path="hyperdetect_session.xml" />
+    <exclude domain="file" path="datastore/" />
+</full-backup-content>

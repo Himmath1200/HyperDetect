@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  }
+
+  /* `color-scheme` and every `--c-*` token are emitted per theme from
+     `lib/palette.ts` into a <style> tag in the head, keyed on
+     `:root` (dark) and `:root[data-theme='light']`. Nothing here hardcodes a
+     colour, so the whole sheet follows the active theme. */
+
+  body {
+    @apply bg-abyss text-ink antialiased;
+    /* The ground is painted rather than inherited — the page wash is part of
+       the design in both themes. */
+    background-image: var(--grad-page-wash);
+    background-attachment: fixed;
+    min-height: 100vh;
+    /* Softens the swap between themes without animating every element on the
+       page. Suppressed under prefers-reduced-motion, below. */
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  ::selection {
+    @apply bg-cyan/30 text-ink;
+  }
+
+  /* Slim scrollbars, so long telemetry lists do not carry a chunky OS bar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-edge)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--c-edge));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--c-cyan-dim));
+  }
+
+  /* Visible focus for keyboard users; the neon ring reads as intentional here
+     rather than as browser default cruft. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cyan/70 ring-offset-2 ring-offset-abyss;
+  }
+}
+
+@layer components {
+  /* Small uppercase caption that labels a section. */
+  .label-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-faint;
+  }
+
+  /* Machine readout: telemetry values, coordinates, hashes. */
+  .readout {
+    @apply font-mono text-xs tracking-wide;
+  }
+
+  /* Faint blueprint grid used as a page backdrop on gateway screens. */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(rgb(var(--c-cyan) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-cyan) / 0.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+}
+
+@layer utilities {
+  /* Wide content (tables, code, charts) scrolls inside its own container so the
+     page body never scrolls horizontally. */
+  .scroll-x {
+    @apply overflow-x-auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

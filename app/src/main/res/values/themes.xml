@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      The app is Compose-only, so this theme exists purely to paint the window
+      before the first frame. Keeping it the same near-black as the Compose
+      background removes the white flash on cold start.
+    -->
+    <style name="Theme.HyperDetect" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/spectra_void</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+</resources>

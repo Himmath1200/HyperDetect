@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// HyperDetect AI — Firestore security rules.
+//
+// Used by the ANDROID client only. The web client is Realtime Database only —
+// see database.rules.json.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+//
+// Principle: an operator can only ever read or write their own documents. There
+// is no admin or cross-tenant path here on purpose — add one deliberately if you
+// later need a review console, rather than leaving a wildcard open now.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid} — the operator profile mirrored from Firebase Auth.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // scans/{scanId} — analysis records.
+    match /scans/{scanId} {
+      allow read: if request.auth != null
+                  && resource.data.ownerUid == request.auth.uid;
+
+      // On create the client must stamp itself as the owner; it cannot forge
+      // another operator's uid.
+      allow create: if request.auth != null
+                    && request.resource.data.ownerUid == request.auth.uid;
+
+      // Ownership is immutable after creation.
+      allow update: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid
+                    && request.resource.data.ownerUid == resource.data.ownerUid;
+
+      allow delete: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

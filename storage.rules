@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// HyperDetect AI — Cloud Storage rules.
+//
+// Used by the ANDROID client only. ScanRepository.sync() writes scan imagery to
+// scans/{uid}/{scanId}.jpg. The web client is Realtime Database only and does
+// not touch Storage — see database.rules.json.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /scans/{uid}/{fileName} {
+      // Read is checked against the stored object, so it must not touch
+      // request.resource — that is null on a read and would deny everything.
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow write: if request.auth != null
+                   && request.auth.uid == uid
+                   // Hard cap so a runaway upload cannot fill the bucket.
+                   && request.resource.size < 25 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

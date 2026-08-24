@@ -1,0 +1,23 @@
+# --- Secrets: never commit -------------------------------------------------
+.env
+local.properties
+*.jks
+*.keystore
+app/google-services.json
+
+# --- Gradle / Android build ------------------------------------------------
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+release/
+
+# --- IDE -------------------------------------------------------------------
+.idea/
+*.iml
+.DS_Store
+
+# --- Large model binaries (ship via release assets, not git) ---------------
+app/src/main/assets/*.tflite

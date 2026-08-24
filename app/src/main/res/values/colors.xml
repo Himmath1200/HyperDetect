@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="spectra_void">#FF07070B</color>
+    <color name="spectra_cyan">#FF22E6FF</color>
+    <color name="spectra_violet">#FF7C3AED</color>
+    <color name="ic_launcher_background">#FF07070B</color>
+</resources>

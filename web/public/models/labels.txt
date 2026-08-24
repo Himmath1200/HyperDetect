@@ -1,0 +1,10 @@
+structural_crack
+corrosion_bloom
+thermal_hotspot
+moisture_ingress
+methane_plume
+hydrocarbon_seep
+vegetation_stress
+mineral_alteration
+spectral_shift
+sensor_artifact
